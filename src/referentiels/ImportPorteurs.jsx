@@ -130,7 +130,7 @@ export default function ImportPorteurs() {
 
       {resultat && <p className={`message message-${resultat.type}`}>{resultat.texte}</p>}
       <p>
-        <Link to="/parametres/porteurs">← Retour aux porteurs</Link>
+        <Link to="/parametres/porteurs" className="lien-retour">← Retour aux porteurs</Link>
       </p>
     </section>
   );

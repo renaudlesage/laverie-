@@ -212,7 +212,7 @@ export default function ImportVetements() {
       )}
 
       <p>
-        <Link to="/">← Accueil</Link>
+        <Link to="/" className="lien-retour">← Accueil</Link>
       </p>
     </section>
   );

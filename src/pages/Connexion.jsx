@@ -35,7 +35,7 @@ export default function Connexion() {
   }
 
   return (
-    <div className="page-centree">
+    <main className="page-centree">
       <form className="carte formulaire" onSubmit={soumettre}>
         <h1>Suivi du linge</h1>
 
@@ -93,6 +93,6 @@ export default function Connexion() {
           {envoi ? 'Patientez…' : mode === 'mot_de_passe' ? 'Se connecter' : 'Recevoir le lien'}
         </button>
       </form>
-    </div>
+    </main>
   );
 }

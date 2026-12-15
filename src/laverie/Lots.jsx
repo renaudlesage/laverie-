@@ -60,7 +60,7 @@ export default function Lots() {
   return (
     <section className="pile">
       <p>
-        <Link to="/laverie">← Laverie</Link>
+        <Link to="/laverie" className="lien-retour">← Laverie</Link>
       </p>
       <div className="entete-section">
         <h1>Lots de traitement</h1>

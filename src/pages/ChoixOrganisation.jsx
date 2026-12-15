@@ -85,7 +85,7 @@ export default function ChoixOrganisation() {
   }
 
   return (
-    <div className="page-centree">
+    <main className="page-centree">
       <div className="carte">
         <h1>Choisir l'organisation</h1>
         {zonesSuspendues > 0 && (
@@ -111,6 +111,6 @@ export default function ChoixOrganisation() {
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -237,7 +237,7 @@ export default function FicheVetement() {
     return (
       <section className="carte">
         <p className="message message-erreur">{erreur}</p>
-        <Link to="/scan">← Scanner</Link>
+        <Link to="/scan" className="lien-retour">← Scanner</Link>
       </section>
     );
   }
@@ -253,7 +253,7 @@ export default function FicheVetement() {
   return (
     <section className="pile">
       <p>
-        <Link to="/scan">← Scanner</Link>
+        <Link to="/scan" className="lien-retour">← Scanner</Link>
       </p>
 
       {message && <p className={`message message-${message.type}`}>{message.texte}</p>}
@@ -331,7 +331,7 @@ export default function FicheVetement() {
               </li>
             ))}
           </ul>
-          <Link to="/alertes">Toutes les alertes</Link>
+          <Link to="/alertes" className="lien-bloc">Toutes les alertes</Link>
         </div>
       )}
 

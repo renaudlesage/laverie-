@@ -95,7 +95,7 @@ export default function Collecte() {
     return (
       <section className="pile">
         <p>
-          <Link to="/laverie">← Laverie</Link>
+          <Link to="/laverie" className="lien-retour">← Laverie</Link>
         </p>
         <h1>Collecte</h1>
         <p className="texte-secondaire">Scannez le sac, ou choisissez-le.</p>
