@@ -79,14 +79,20 @@ export default function LotDetail() {
     }
   }
 
-  if (lot === undefined) return <section className="carte">Chargement…</section>;
-  if (lot === null) return <section className="carte">Lot absent de cet appareil (clôturé depuis longtemps, ou pas encore synchronisé).</section>;
+  if (lot === undefined || lot === null) {
+    return (
+      <section className="carte">
+        <h1>Lot de traitement</h1>
+        <p className="sans-marge">{lot === undefined ? 'Chargement…' : 'Lot absent de cet appareil (clôturé depuis longtemps, ou pas encore synchronisé).'}</p>
+      </section>
+    );
+  }
   const ouvert = lot.statut === 'ouvert';
 
   return (
     <section className="pile">
       <p>
-        <Link to="/laverie/lots">← Lots</Link>
+        <Link to="/laverie/lots" className="lien-retour">← Lots</Link>
       </p>
       <div className={`carte ${lot.circuit === 'contamine' ? 'carte-alerte etat-chaud' : ''}`}>
         <p className="etiquette">Lot de traitement</p>

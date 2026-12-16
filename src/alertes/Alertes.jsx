@@ -72,7 +72,7 @@ export default function Alertes() {
   return (
     <section className="pile">
       <p>
-        <Link to="/">← Accueil</Link>
+        <Link to="/" className="lien-retour">← Accueil</Link>
       </p>
       <h1>Alertes</h1>
       {!enLigne && <p className="message">Les alertes se consultent en ligne.</p>}

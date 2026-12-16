@@ -156,7 +156,7 @@ export default function ArticleDetail() {
   return (
     <section className="pile">
       <p>
-        <Link to="/parametres/articles">← Articles</Link>
+        <Link to="/parametres/articles" className="lien-retour">← Articles</Link>
       </p>
 
       {message && <p className={`message message-${message.type}`}>{message.texte}</p>}

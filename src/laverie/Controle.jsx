@@ -110,7 +110,7 @@ export default function Controle() {
   return (
     <section className="pile">
       <p>
-        <Link to="/laverie">← Laverie</Link>
+        <Link to="/laverie" className="lien-retour">← Laverie</Link>
       </p>
       <h1>Contrôle</h1>
       <ChoixSiteTravail travail={travail} />

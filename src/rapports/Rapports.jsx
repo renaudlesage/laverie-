@@ -30,10 +30,11 @@ function Periode({ debut, fin, onChange }) {
   );
 }
 
-function Tableau({ colonnes, lignes, vide = 'Aucune donnée.' }) {
+function Tableau({ colonnes, lignes, vide = 'Aucune donnée.', titre }) {
   if (!lignes.length) return <p className="texte-secondaire">{vide}</p>;
   return (
-    <div className="tableau-defilant">
+    // Défilement horizontal atteignable au clavier (tableaux plus larges qu'un téléphone).
+    <div className="tableau-defilant" tabIndex={0} role="region" aria-label={titre}>
       <table className="tableau-rapport">
         <thead>
           <tr>
@@ -104,7 +105,7 @@ function Passages() {
           {donnees && ` Total : ${donnees.periode.reduce((a, l) => a + l.passages, 0)}.`}
         </p>
         {erreur && <p className="message message-erreur">{messageErreur(erreur)}</p>}
-        {donnees && <Tableau colonnes={colsPeriode} lignes={donnees.periode} vide="Aucun passage sur la période." />}
+        {donnees && <Tableau colonnes={colsPeriode} titre="Passages de la période" lignes={donnees.periode} vide="Aucun passage sur la période." />}
       </div>
       <div className="carte">
         <div className="entete-section">
@@ -116,7 +117,7 @@ function Passages() {
           )}
         </div>
         <p className="texte-secondaire">Compteurs actuels des vêtements en circulation (réformés et perdus exclus).</p>
-        {donnees && <Tableau colonnes={colsParc} lignes={donnees.parc} />}
+        {donnees && <Tableau colonnes={colsParc} titre="État du parc" lignes={donnees.parc} />}
       </div>
     </>
   );
@@ -169,7 +170,7 @@ function FinDeVie() {
           Pour préparer les commandes de remplacement.
         </p>
         {erreur && <p className="message message-erreur">{messageErreur(erreur)}</p>}
-        {lignes && <Tableau colonnes={colsSynthese} lignes={synthese} vide="Rien à renouveler." />}
+        {lignes && <Tableau colonnes={colsSynthese} titre="Fin de vie" lignes={synthese} vide="Rien à renouveler." />}
       </div>
       {lignes?.length > 0 && (
         <div className="carte">
@@ -278,9 +279,9 @@ function ActiviteLaverie() {
             </li>
           </ul>
           <h3>Par traitement</h3>
-          <Tableau colonnes={[['traitement', 'Traitement'], ['lots', 'Lots', 1], ['passages', 'Vêtements traités', 1]]} lignes={totaux} vide="Aucun lot clôturé sur la période." />
+          <Tableau colonnes={[['traitement', 'Traitement'], ['lots', 'Lots', 1], ['passages', 'Vêtements traités', 1]]} titre="Totaux par traitement" lignes={totaux} vide="Aucun lot clôturé sur la période." />
           <h3>Lots</h3>
-          <Tableau colonnes={colsLots} lignes={donnees.lots} vide="Aucun lot clôturé sur la période." />
+          <Tableau colonnes={colsLots} titre="Lots clôturés" lignes={donnees.lots} vide="Aucun lot clôturé sur la période." />
         </>
       )}
     </div>

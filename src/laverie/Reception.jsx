@@ -81,7 +81,7 @@ export default function Reception() {
   return (
     <section className="pile">
       <p>
-        <Link to="/laverie">← Laverie</Link>
+        <Link to="/laverie" className="lien-retour">← Laverie</Link>
       </p>
       <h1>Réception</h1>
       <ChoixSiteTravail travail={travail} />

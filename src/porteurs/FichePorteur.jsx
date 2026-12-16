@@ -145,7 +145,7 @@ export default function FichePorteur({ porteurId, monEspace = false }) {
     <section className="pile">
       {!monEspace && (
         <p>
-          <Link to="/parametres/porteurs">← Porteurs</Link>
+          <Link to="/parametres/porteurs" className="lien-retour">← Porteurs</Link>
         </p>
       )}
       {message && <p className={`message message-${message.type}`}>{message.texte}</p>}
@@ -279,7 +279,7 @@ export default function FichePorteur({ porteurId, monEspace = false }) {
             <li key={d.id} className="ligne-liste ligne-statique">
               <span className="ligne-titre">
                 {d.vetement ? (
-                  <Link to={`/vetements/${d.vetement_id}`}>
+                  <Link to={`/vetements/${d.vetement_id}`} className="lien-bloc">
                     {d.vetement.article?.designation} <span className="mono">{codeVetement(d.vetement) || d.vetement.numero_serie}</span>
                   </Link>
                 ) : (

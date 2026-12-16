@@ -16,7 +16,7 @@
 
   /* États, sens fixe */
   --etat-ok: #1f6f4f;
-  --etat-veille: #a86a00;
+  --etat-veille: #946000;
   --etat-chaud: #b3311d;
   --etat-info: #23557f;
   --etat-froid: #5d6874;
@@ -62,8 +62,8 @@
     --on-teinte: #0d1116;
     --etat-ok: #3d9c74;
     --etat-veille: #d09122;
-    --etat-chaud: #e2543a;
-    --etat-info: #4a8ec2;
+    --etat-chaud: #ec6a52;
+    --etat-info: #5f9fd4;
     --etat-froid: #8d99a6;
     --dom-indigo: #8b97e8;
     --dom-violet: #b085e0;
@@ -94,8 +94,8 @@
   --on-teinte: #0d1116;
   --etat-ok: #3d9c74;
   --etat-veille: #d09122;
-  --etat-chaud: #e2543a;
-  --etat-info: #4a8ec2;
+  --etat-chaud: #ec6a52;
+  --etat-info: #5f9fd4;
   --etat-froid: #8d99a6;
   --dom-indigo: #8b97e8;
   --dom-violet: #b085e0;
@@ -168,7 +168,8 @@ a { color: var(--etat-info); }
 }
 
 .entete-titre { display: flex; flex-direction: column; min-width: 0; }
-.marque { font-weight: 700; color: inherit; text-decoration: none; }
+/* Zone cliquable portée à 44 px de haut sans agrandir l'en-tête. */
+.marque { font-weight: 700; color: inherit; text-decoration: none; display: inline-block; padding: 11px 0; margin: -11px 0; }
 .organisation-courante {
   font-size: 12px;
   color: var(--sourdine);
@@ -195,12 +196,13 @@ a { color: var(--etat-info); }
   background: var(--etat-info); color: var(--on-teinte); font-family: var(--mono); font-size: 12px;
 }
 .bandeau-support .bouton { color: var(--on-teinte); min-height: 32px; }
+.indicateur-etat { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .indicateur .pastille { width: 10px; height: 10px; border-radius: 50%; }
 .indicateur.en-ligne .pastille { background: var(--etat-ok); }
 .indicateur.hors-ligne { background: var(--etat-chaud); color: var(--on-teinte); }
 .indicateur.hors-ligne .pastille { background: var(--on-teinte); }
 .indicateur .separateur { opacity: 0.6; }
-a.indicateur { color: inherit; text-decoration: none; min-height: 32px; }
+a.indicateur { color: inherit; text-decoration: none; min-height: 44px; }
 .indicateur-conflits { color: var(--etat-chaud); font-weight: 700; }
 .indicateur.hors-ligne .indicateur-conflits { color: var(--on-teinte); text-decoration: underline; }
 .conflit { border-left: 4px solid var(--etat-chaud); }
@@ -229,6 +231,12 @@ a.indicateur { color: inherit; text-decoration: none; min-height: 32px; }
 .pile { display: flex; flex-direction: column; gap: 12px; }
 .pile > p { margin: 0; }
 
+/* Lien de retour en tête d'écran : cible confortable (gants). */
+.lien-retour { display: inline-flex; align-items: center; min-height: 44px; padding-right: 12px; }
+.pile > p:has(> .lien-retour) { margin: -8px 0 -4px; }
+/* Lien seul sous une liste (« Toutes les alertes »…) */
+.lien-bloc { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* --- Formulaires --- */
 
 .formulaire { display: flex; flex-direction: column; gap: 12px; }
@@ -250,10 +258,11 @@ input, select, textarea {
 textarea { padding: 10px 12px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--etat-info); outline-offset: 2px; }
 input:disabled, select:disabled, textarea:disabled { opacity: 0.6; border-color: var(--trait); }
-input:invalid:not(:placeholder-shown):not(:focus) { border-color: var(--etat-chaud); }
+/* Rouge seulement après une saisie de l'utilisateur : un champ requis vide n'est pas en erreur à l'ouverture. */
+input:user-invalid:not(:focus) { border-color: var(--etat-chaud); }
 
-.champ-case { flex-direction: row !important; align-items: center; gap: 12px !important; min-height: var(--cible-tactile); }
-.champ-case input { width: 28px; height: 28px; min-height: 0; accent-color: var(--encre); }
+.champ-case { display: flex; flex-direction: row !important; align-items: center; gap: 12px !important; min-height: var(--cible-tactile); }
+.champ-case input { flex: none; width: 28px; height: 28px; min-height: 0; accent-color: var(--encre); }
 
 /* --- Boutons --- */
 
@@ -574,14 +583,15 @@ input:invalid:not(:placeholder-shown):not(:focus) { border-color: var(--etat-cha
 .format-personnalise legend { font-weight: 600; padding: 0 4px; }
 .grille-champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 10px; }
 .grille-champs label { font-weight: 600; font-size: 13px; display: flex; flex-direction: column; gap: 4px; justify-content: flex-end; }
-.grille-champs input { font-family: var(--mono); }
+/* Chiffres en --mono ; les noms et e-mails gardent la police du texte. */
+.grille-champs input[type='number'], .grille-champs input[inputmode='decimal'], .grille-champs input[inputmode='numeric'] { font-family: var(--mono); }
 .calage summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--sourdine); }
 .message-veille { border-left-color: var(--etat-veille); }
 
 .choix-radio { border: 1px solid var(--trait); border-radius: var(--rayon); padding: 10px 12px; margin: 0; display: flex; flex-direction: column; gap: 2px; }
 .choix-radio legend { font-weight: 600; padding: 0 4px; }
 .choix-radio .champ-case { font-weight: 400; }
-.choix-radio input[type='radio'] { width: 24px; height: 24px; min-height: 0; accent-color: var(--encre); }
+.choix-radio input[type='radio'] { flex: none; width: 28px; height: 28px; min-height: 0; accent-color: var(--encre); }
 
 /* --- Actions sur un vêtement (M5) --- */
 
@@ -619,6 +629,7 @@ h3 { font-size: 15px; margin: 0; }
 /* --- Rapports --- */
 
 .tableau-defilant { overflow-x: auto; }
+.tableau-defilant:focus-visible { outline-offset: 0; }
 .tableau-rapport { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tableau-rapport th, .tableau-rapport td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--trait); vertical-align: top; }
 .tableau-rapport thead th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sourdine); }
