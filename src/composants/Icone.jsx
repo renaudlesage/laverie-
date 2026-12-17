@@ -1,7 +1,7 @@
 import {
   ArrowLeftRight, Ban, Biohazard, Building2, Camera, ChartColumn, ClipboardList, Contact, FileUp, House, ImagePlus,
   Layers, LifeBuoy, LogOut, MapPin, Moon, Nfc, Package, PackageCheck, PackageOpen, Pause, Play, Plus, QrCode, RefreshCw,
-  ScanBarcode, ScanLine, Search, SearchCheck, Settings, ShieldCheck, Shirt, ShoppingBag, Sun, Tag, Truck, Undo2,
+  ScanBarcode, ScanLine, Search, SearchCheck, Settings, ShieldCheck, Shirt, ShoppingBag, Sun, SunMoon, Tag, Truck, Undo2,
   UserCheck, UserMinus, UserPlus, Users, WashingMachine, Wifi, WifiOff, Archive, ListChecks, Mail, KeyRound, Droplets,
 } from 'lucide-react';
 
@@ -16,6 +16,7 @@ const ICONES = {
   changer: ArrowLeftRight,
   sombre: Moon,
   clair: Sun,
+  auto: SunMoon,
   sortie: LogOut,
   enLigne: Wifi,
   horsLigne: WifiOff,
